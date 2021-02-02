@@ -6,4 +6,5 @@ Pure Wayland System:
 * GTK3 Editor: [Geany](https://www.geany.org/)
 * App launcher: [nwg-launchers](https://github.com/nwg-piotr/nwg-launchers)
 * WM bar: [Waybar](https://github.com/Alexays/Waybar)
+* Serial(Alternative for PUTTY): [GTKTerm](https://github.com/Jeija/gtkterm)
 * Web Browser: _Pending_
