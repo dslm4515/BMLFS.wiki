@@ -2,7 +2,7 @@
 
 | Type | USB ID | Device Name (lsusb) | Reader Name | Libfprint version | Fprintd version | Notes |
 |------|--------|---------------------|-------------|-------------------|-----------------|-------|
-| USB internal | 08ff:2580 | Fingerprint Sensor | Authentec AES2501 | 2 (1.90.9) | 2 (1.90.1| no issues |
+| USB internal | 08ff:2580 | Fingerprint Sensor | Authentec AES2501 | 2 (1.90.9) | 2 (1.90.1) | no issues |
 | USB internal | 0483:2016 | STMicroelectronics Biomerice Processor| UPEK/Thomson | 1 (0.8.3) | 1 (0.9.0) | using newer fprint software version causes reader to not verify prints (`"Device reported an error during verify: Response had wrong subcommand type"`). Only enrolls |
 
 # Configuring System to use Fingerprint Verification
