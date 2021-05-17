@@ -2,3 +2,4 @@
 
 * GRUB
 * libedit
+* efibootmgr (cannot find efivar.h)
