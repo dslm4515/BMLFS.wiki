@@ -3,3 +3,4 @@
 * GRUB
 * libedit
 * efibootmgr (cannot find efivar.h)
+* graphite (expects libgcc_s.so)
