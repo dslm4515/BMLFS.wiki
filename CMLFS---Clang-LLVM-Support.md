@@ -4,6 +4,7 @@
 * libedit
 * efibootmgr (cannot find efivar.h)
 * graphite (expects libgcc_s.so)
+* Bluez
 
 ## List of packages that fail to build under clang AND gcc. Likely requires a system with GCC as primary toolchain
 
