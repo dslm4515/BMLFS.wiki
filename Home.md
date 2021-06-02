@@ -7,4 +7,5 @@ Pure Wayland System:
 * App launcher: [nwg-launchers](https://github.com/nwg-piotr/nwg-launchers)
 * WM bar: [Waybar](https://github.com/Alexays/Waybar)
 * Serial(Alternative for PUTTY): [GTKTerm](https://github.com/Jeija/gtkterm)
+* Volume Control/Mixer: [pulsemixer](https://github.com/GeorgeFilipkin/pulsemixer)
 * Web Browser: _Pending_
