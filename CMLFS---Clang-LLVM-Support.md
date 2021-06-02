@@ -5,6 +5,7 @@
 * efibootmgr (cannot find efivar.h)
 * graphite (expects libgcc_s.so)
 * Bluez
+* pcre (not pcre2. Configure script cannot find libbz2)
 
 ## List of packages that fail to build under clang AND gcc. Likely requires a system with GCC as primary toolchain
 
