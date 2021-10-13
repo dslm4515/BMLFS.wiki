@@ -8,4 +8,5 @@ Pure Wayland System:
 * WM bar: [Waybar](https://github.com/Alexays/Waybar)
 * Serial(Alternative for PUTTY): [GTKTerm](https://github.com/Jeija/gtkterm)
 * Volume Control/Mixer: [pulsemixer](https://github.com/GeorgeFilipkin/pulsemixer)
+* Photo Viewer: IMV or  Shotwell
 * Web Browser: _Pending_
