@@ -1,4 +1,11 @@
 # Samsung Chromebook 3 (CELES, Braswell)
+- [x] Audio (GalliumOS Kernel)
+- [x] Wifi (GalliumOS kernel) with iwd
+- [ ] Bluetooth (GalliumOS kernel) 
+- [ ] Patched mainstream kernel - pending
+- [ ] Wayland - pending
+- [ ] Audio on patched mainstream kernel - pending
+
 ## Kernel Parameters
 `tpm_tis.interrupts=0 acpi_osi=Linux`
 
@@ -22,4 +29,12 @@ Test with a WAV or MP3 file to test build-in speakers:
 ```
 aplay -D sysdefault:CARD=chtrt5650 sample.wav
 mpg123 -a sysdefault:CARD=chtrt5650 sample.mp3
+```
+
+## Wifi - Intel Wireless 7265
+Requires firmware:
+```
+/lib/firmware/iwlwifi-7265D-22.ucode
+/lib/firmware/iwlwifi-7265D-27.ucode
+/lib/firmware/iwlwifi-7265D-29.ucode
 ```
