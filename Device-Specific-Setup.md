@@ -1,7 +1,8 @@
 # Samsung Chromebook 3 (CELES, Braswell)
 - [x] Audio (GalliumOS Kernel)
 - [x] Wifi (GalliumOS kernel) with iwd
-- [ ] Bluetooth (GalliumOS kernel) 
+- [x] Wayland - Tested with Wayfire + wlroots
+- [ ] Bluetooth (GalliumOS kernel) ..pending
 - [ ] Patched mainstream kernel - pending
 - [ ] Wayland - pending
 - [ ] Audio on patched mainstream kernel - pending
