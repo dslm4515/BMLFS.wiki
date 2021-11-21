@@ -22,7 +22,7 @@ ctl.!default {
   card 2
 } 
 ```
-3. Configure soundcard: `alsaucm -c chtrt5650 set _verb HiFi set _enadev Speaker`
+3. Configure soundcard: `alsaucm -c chtrt5650 set _verb HiFi set _enadev Speaker` ... not persistent between boots. May need to add to boot scripts.
 4. Restart ALSA: `alsactl init`
 
 Test with a WAV or MP3 file to test build-in speakers:
