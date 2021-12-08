@@ -77,6 +77,7 @@ $ find . | cpio -o -H newc > /tmp/initrd.img
 $ file /tmp/initrd.img
 /tmp/initrd.img: ASCII cpio archive (SVR4 with no CRC)
 ```
+[Unpack stock GalliumOS initrd.img](https://stelfox.net/blog/2020/extracting-dracut-built-initramfs/)
 
 ## Audio Setup (chtrt5650)
 1. Install alsa-lib & alsa-ucm-conf
