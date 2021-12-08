@@ -10,7 +10,7 @@
 ## Kernel 
 Boot Parameters: `tpm_tis.interrupts=0 acpi_osi=Linux`
 ### Kernel Source:
-For 5.10.1, use `https://github.com/Hurricos/linux` with `v5.10.1-galliumos` branch
+For 5.10.1, use [Hurrico's Fork](https://github.com/Hurricos/linux) with `v5.10.1-galliumos` branch
 
 To compile:
 ```
@@ -24,7 +24,7 @@ bash galliumos/bin/apply_patches
 # Copy base config
 cp galliumos/config .config
 
-# Apply this patch as to enable module siging with SHA512 & LibreSSL
+# Apply this patch as to enable module signing with SHA512 & LibreSSL
 #diff --git a/scripts/sign-file.c b/scripts/sign-file.c
 #index fbd34b8e8f57..fd4d7c31d1bf 100644
 #--- a/scripts/sign-file.c
@@ -62,6 +62,9 @@ cp -iv .config ${BUILD}/boot/config
 cp -iv .config ${BUILD}/boot/config
 
 ```
+source [ArchLinux Build](https://aur.archlinux.org/cgit/aur.git/tree/PKGBUILD?h=linux-galliumos)
+
+[source for module-siging with LibreSSL](https://patchwork.kernel.org/project/keyrings/patch/f13b4174-bcfa-6569-0601-65a9bfc9bb92@rosalinux.ru/)
 
 ### Initrd.img
 _in progress_
