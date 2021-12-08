@@ -69,6 +69,15 @@ source [ArchLinux Build](https://aur.archlinux.org/cgit/aur.git/tree/PKGBUILD?h=
 ### Initrd.img
 _in progress_
 
+To re-pack:
+```
+$ cd initrd-build
+$ find . | cpio -o -H newc > /tmp/initrd.img
+40 blocks
+$ file /tmp/initrd.img
+/tmp/initrd.img: ASCII cpio archive (SVR4 with no CRC)
+```
+
 ## Audio Setup (chtrt5650)
 1. Install alsa-lib & alsa-ucm-conf
 2. Create `/etc/asoundrc` with card 2 as default:
