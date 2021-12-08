@@ -7,8 +7,64 @@
 - [ ] Wayland - pending
 - [ ] Audio on patched mainstream kernel - pending
 
-## Kernel Parameters
-`tpm_tis.interrupts=0 acpi_osi=Linux`
+## Kernel 
+Boot Parameters: `tpm_tis.interrupts=0 acpi_osi=Linux`
+### Kernel Source:
+For 5.10.1, use `https://github.com/Hurricos/linux` with `v5.10.1-galliumos` branch
+
+To compile:
+```
+cd linux
+# Clean
+make mrproper
+
+# Apply patches
+bash galliumos/bin/apply_patches
+
+# Copy base config
+cp galliumos/config .config
+
+# Apply this patch as to enable module siging with SHA512 & LibreSSL
+#diff --git a/scripts/sign-file.c b/scripts/sign-file.c
+#index fbd34b8e8f57..fd4d7c31d1bf 100644
+#--- a/scripts/sign-file.c
+#+++ b/scripts/sign-file.c
+#@@ -41,9 +41,10 @@ 
+#  * signing with anything other than SHA1 - so we're stuck with that if such is
+#  * the case.
+#  */
+#-#if defined(LIBRESSL_VERSION_NUMBER) || \
+#-    OPENSSL_VERSION_NUMBER < 0x10000000L || \
+#-    defined(OPENSSL_NO_CMS)
+#+#if defined(OPENSSL_NO_CMS) || \
+#+    ( defined(LIBRESSL_VERSION_NUMBER) \
+#+    && (LIBRESSL_VERSION_NUMBER < 0x3010000fL) ) || \
+#+    OPENSSL_VERSION_NUMBER < 0x10000000L
+# #define USE_PKCS7
+# #endif
+# #ifndef USE_PKCS7
+
+# Validate config and update with new kernel [config] symbols
+make oldconfig
+
+# Modify config if desired:
+make menuconfig
+
+# Build kernel & modules
+make bzImage modules
+
+# Install modules
+make INSTALL_MOD_PATH=${BUILD} modules_install
+
+# Install kernel, config and symbol map:
+cp -iv arch/x86/boot/bzImage   ${BUILD}/boot/vmlinuz 
+cp -iv .config ${BUILD}/boot/config
+cp -iv .config ${BUILD}/boot/config
+
+```
+
+### Initrd.img
+_in progress_
 
 ## Audio Setup (chtrt5650)
 1. Install alsa-lib & alsa-ucm-conf
