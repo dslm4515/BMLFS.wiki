@@ -1,5 +1,5 @@
 # Samsung Chromebook 3 (CELES, Braswell)
-What works:
+## What works:
 - [x] Audio (Speaker+Headphone-Jack) -- GalliumOS Kernel
 - [x] Audio (Speaker+Headphone-Jack) -- 5.10.1 Kernel from [Hurrico's Fork](https://github.com/Hurricos/linux) 
 - [x] Wifi (GalliumOS kernel) with iwd (causes an error seen in the kernel log but does not affect system)
