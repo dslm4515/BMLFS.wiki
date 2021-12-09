@@ -1,11 +1,13 @@
 # Samsung Chromebook 3 (CELES, Braswell)
+What works:
 - [x] Audio (GalliumOS Kernel)
-- [x] Wifi (GalliumOS kernel) with iwd
+- [x] Audio (5.10.1 Kernel from [Hurrico's Fork](https://github.com/Hurricos/linux) )
+- [x] Wifi (GalliumOS kernel) with iwd (causes an error seen in the kernel log but does not affect system)
+- [x] Wifi (5.10.1 Kernel from [Hurrico's Fork](https://github.com/Hurricos/linux) )
 - [x] Wayland - Tested with Wayfire + wlroots
 - [ ] Bluetooth (GalliumOS kernel) ..pending
-- [ ] Patched mainstream kernel - pending
-- [ ] Wayland - pending
-- [ ] Audio on patched mainstream kernel - pending
+- [ ] Patched mainstream 5.x kernel - pending
+- [ ] Audio on patched mainstream 5.x kernel - pending
 
 ## Kernel 
 Boot Parameters: `tpm_tis.interrupts=0 acpi_osi=Linux`
@@ -101,9 +103,9 @@ The actual `initrd` is gzip'ed with kernel modules.
 To extract the microcode:
 ```
 $ file initrd.img-4.16.18-GaOS
-nitrd.img-4.16.18-GaOS:  ASCII cpio archive (SVR4 with no CRC)
+initrd.img-4.16.18-GaOS:  ASCII cpio archive (SVR4 with no CRC)
 
-mkdir mcode && cd mcode
+$ mkdir mcode && cd mcode
 $ cpio -mvid < ../initrd.img-4.16.18-GaOS
 kernel
 kernel/x86
@@ -152,8 +154,10 @@ ctl.!default {
   card 2
 } 
 ```
-3. Configure soundcard: `alsaucm -c chtrt5650 set _verb HiFi set _enadev Speaker` ... not persistent between boots. May need to add to boot scripts.
+3. Configure soundcard: `alsaucm -c chtrt5650 set _verb HiFi set _enadev Speaker` ... not persistent between boots. May need to add to boot scripts. 
 4. Restart ALSA: `alsactl init`
+
+UPDATE: When using the 5.10.1 kernel from [Hurrico's Fork](https://github.com/Hurricos/linux), step 3 is still needed (at the VT/commnadline)  UNLESS a Wayland DE is launched. Afterwards, audio is still fixed even while on the VT after exiting a Wayland DE. Step 4 may only be needed if using the GallimOS built kernel.
 
 Test with a WAV or MP3 file to test build-in speakers:
 ```
