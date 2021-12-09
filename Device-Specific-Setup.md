@@ -1,11 +1,12 @@
 # Samsung Chromebook 3 (CELES, Braswell)
 What works:
-- [x] Audio (GalliumOS Kernel)
-- [x] Audio (5.10.1 Kernel from [Hurrico's Fork](https://github.com/Hurricos/linux) )
+- [x] Audio (Speaker+Headphone-Jack) -- GalliumOS Kernel
+- [x] Audio (Speaker+Headphone-Jack) -- 5.10.1 Kernel from [Hurrico's Fork](https://github.com/Hurricos/linux) 
 - [x] Wifi (GalliumOS kernel) with iwd (causes an error seen in the kernel log but does not affect system)
-- [x] Wifi (5.10.1 Kernel from [Hurrico's Fork](https://github.com/Hurricos/linux) )
+- [x] Wifi (5.10.1 Kernel from [Hurrico's Fork](https://github.com/Hurricos/linux) ) ... same issue as above
 - [x] Wayland - Tested with Wayfire + wlroots
 - [ ] Bluetooth (GalliumOS kernel) ..pending
+- [ ] Bluetooth ( [Hurrico's Fork](https://github.com/Hurricos/linux) kernel) ..pending
 - [ ] Patched mainstream 5.x kernel - pending
 - [ ] Audio on patched mainstream 5.x kernel - pending
 
