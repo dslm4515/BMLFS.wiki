@@ -9,6 +9,32 @@
 
 ## Kernel 
 Boot Parameters: `tpm_tis.interrupts=0 acpi_osi=Linux`
+
+### Kernel Drivers
+
+SD Card Slot & eMMc [ mmcblk ]  
+``` 
+Device Drivers -->  
+[*] MMC/SD/SDIO card support  --->
+   <*> MMC block device driver
+   <*> Secure Digital Host Controller Interface support
+   <*> SDHCI support for ACPI enumerated SDHCI controllers
+```
+
+Touchpad [ Atmel maXTouch Touchpad ]
+```
+Device Drivers --> 
+ Input device support  --->
+   <*> Mouse interface
+   [*] Mice  --->
+       <M> PS/2 mouse
+   [*] Touchscreens  --->
+       <M> Atmel mXT I2C Touchscreen
+ I2C support  --->
+   <*> I2C device interface
+   I2C Hardware Bus support  --->
+      <M> Synopsys DesignWare Platform      
+```
 ### Kernel Source:
 For 5.10.1, use [Hurrico's Fork](https://github.com/Hurricos/linux) with `v5.10.1-galliumos` branch
 
