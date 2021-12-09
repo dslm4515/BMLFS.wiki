@@ -158,13 +158,13 @@ ctl.!default {
 3. Configure soundcard: `alsaucm -c chtrt5650 set _verb HiFi set _enadev Speaker` ... not persistent between boots. May need to add to boot scripts. 
 4. Restart ALSA: `alsactl init`
 
-UPDATE: When using the 5.10.1 kernel from [Hurrico's Fork](https://github.com/Hurricos/linux), step 3 is still needed (at the VT/commnadline)  UNLESS a Wayland DE is launched. Afterwards, audio is still fixed even while on the VT after exiting a Wayland DE. Step 4 may only be needed if using the GallimOS built kernel.
-
 Test with a WAV or MP3 file to test build-in speakers:
 ```
 aplay -D sysdefault:CARD=chtrt5650 sample.wav
 mpg123 -a sysdefault:CARD=chtrt5650 sample.mp3
 ```
+
+**UPDATE:** When using the 5.10.1 kernel from [Hurrico's Fork](https://github.com/Hurricos/linux), step 3 is still needed (at the VT/commnadline)  UNLESS a Wayland DE is launched. Afterwards, audio is still fixed even while on the VT after exiting a Wayland DE. Step 4 may only be needed if using the GallimOS built kernel. No need to specify audio device , `sysdefault:CARD=chtrt5650` when using [Hurrico's kernel fork](https://github.com/Hurricos/linux)
 
 ## Wifi - Intel Wireless 7265
 Requires firmware:
