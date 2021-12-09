@@ -138,7 +138,8 @@ $ find kernel/ | cpio -o -H newc > ../initrd.img
 # Add initramfs.gz to new initrd.img:
 $ find ../inner-initrd/ | cpio -o >> ../initrd.img
 ```
-Source - [Unpack stock GalliumOS initrd.img](https://stelfox.net/blog/2020/extracting-dracut-built-initramfs/)
+Source: [Unpack stock GalliumOS initrd.img](https://stelfox.net/blog/2020/extracting-dracut-built-initramfs/)
+Source: [Unpacking and packing initrd.img's](https://access.redhat.com/solutions/24029) 
 
 _Currently, modified initrd.img causes kernel panic (unable to find & mount rootfs from the `root=` kernel parameter). For now, ditch the `initrd.img` and make sure the `mmcblk` driver is built into kernel (and not as a module), so that kernel can mount rootfs with the kernel modules. I assume GalliumOS created a initrd.img to load the microcode as early in boot AND to build as many drivers as modules to reduce the kernel image size._
 
