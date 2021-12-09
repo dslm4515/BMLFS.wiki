@@ -95,15 +95,49 @@ source [ArchLinux Build](https://aur.archlinux.org/cgit/aur.git/tree/PKGBUILD?h=
 ### Initrd.img
 _in progress_
 
+`initrd.img` [from GalliumOS] has two archives inside: first is the intel CPU microcode and then secondly, the actual `initrd`.
+The actual `initrd` is gzip'ed with kernel modules.
+
+To extract the microcode:
+```
+$ file initrd.img-4.16.18-GaOS
+nitrd.img-4.16.18-GaOS:  ASCII cpio archive (SVR4 with no CRC)
+
+mkdir mcode && cd mcode
+$ cpio -mvid < ../initrd.img-4.16.18-GaOS
+kernel
+kernel/x86
+kernel/x86/microcode
+kernel/x86/microcode/.enuineIntel.align.0123456789abc
+kernel/x86/microcode/GenuineIntel.bin
+5784 blocks
+```
+The first `5784` blocks of `initrd.img-4.16.18-GaOS` is the microcode. Skip these blocks to unpack the actual `initrd` archive:
+```
+$ cd ..
+$ dd if=initrd.img-4.16.18-GaOS bs=512 skip=5784 of=initramfs.img
+
+# Now it can be unpacked:
+$ mkdir initrd-build && cd initrd-build
+$ zcat ../initramfs.img | cpio -idmv
+```
+
 To re-pack:
 ```
-$ cd initrd-build
-$ find . | cpio -o -H newc > /tmp/initrd.img
-40 blocks
-$ file /tmp/initrd.img
-/tmp/initrd.img: ASCII cpio archive (SVR4 with no CRC)
+# Pack-up the modified initramfs as `initramfs.gz`
+$ cd initrd-build && mkdir ../inner-initrd
+$ find . | cpio -o | gzip -9 > ../inner-initrd initramfs.gz
+
+# Create the new [final] initrd.img:
+$ cd ../mcode
+$ find kernel/ | cpio -o -H newc > ../initrd.img
+
+# Add initramfs.gz to new initrd.img:
+$ find ../inner-initrd/ | cpio -o >> ../initrd.img
 ```
-[Unpack stock GalliumOS initrd.img](https://stelfox.net/blog/2020/extracting-dracut-built-initramfs/)
+Source - [Unpack stock GalliumOS initrd.img](https://stelfox.net/blog/2020/extracting-dracut-built-initramfs/)
+
+_Currently, modified initrd.img causes kernel panic (unable to find & mount rootfs from the `root=` kernel parameter). For now, ditch the `initrd.img` and make sure the `mmcblk` driver is built into kernel (and not as a module), so that kernel can mount rootfs with the kernel modules. I assume GalliumOS created a initrd.img to load the microcode as early in boot AND to build as many drivers as modules to reduce the kernel image size._
 
 ## Audio Setup (chtrt5650)
 1. Install alsa-lib & alsa-ucm-conf
