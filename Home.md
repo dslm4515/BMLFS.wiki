@@ -9,4 +9,4 @@ Pure Wayland System:
 * Serial(Alternative for PUTTY): [GTKTerm](https://github.com/Jeija/gtkterm)
 * Volume Control/Mixer: [pulsemixer](https://github.com/GeorgeFilipkin/pulsemixer)
 * Photo Viewer: IMV
-* Web Browser: WPEwebkit+COG
+* Web Browser: Chromium(Ozone-Wayland) OR WPEwebkit+COG
