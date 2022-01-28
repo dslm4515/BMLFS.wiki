@@ -12,4 +12,4 @@ Pure Wayland System:
 * Brightness Control - [brightness_control](https://github.com/Hendrikto/backlight_control)
 * Web Browser: Chromium(Ozone-Wayland) OR WPEwebkit+COG
 
-_For working GL(OpenGL, OpenGLESv1/2/3/4, and EGLS) support and working VA-API, X11 libraries are still required for build time, but not necessarily for runtime. Installing X11 libraries also allows XWayland for packages unable to run on Wayland_
+_For working GL(OpenGL, OpenGLESv1/2/3/4, and EGL) support and working VA-API, X11 libraries are still required for build time, but not necessarily for runtime. Installing X11 libraries also allows XWayland for packages unable to run on Wayland_
