@@ -174,3 +174,14 @@ Requires firmware:
 /lib/firmware/iwlwifi-7265D-27.ucode
 /lib/firmware/iwlwifi-7265D-29.ucode
 ```
+
+## Small eMMC
+The eMMC is ~ 16GB. Probably will use micro-SD card slot to expand storage.
+
+Perhaps, create a squashFS filesystem for `/opt`. Currently, `/opt` has:
+<ul>
+<li>X11/Xorg libraries, headers, and apps</li>
+<li>Qt5 libraries, headers, apps</li>
+<li>OpenSSL libraries for apps that will not build against LibreSSL</li>
+<li>Openjdk libraries, headers and apps.</li>
+</ul>
