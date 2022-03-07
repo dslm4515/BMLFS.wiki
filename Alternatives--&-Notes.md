@@ -31,7 +31,7 @@ dbus-uuidgen --ensure=/etc/machine-id
 dbus-uuidgen --ensure
 ```
 
-### Remote Desktop with Wayland (Wlroots)
+## Remote Desktop with Wayland (Wlroots)
 
 Install `wayvnc` for the host and `tigervnc-client` for the client.
 
