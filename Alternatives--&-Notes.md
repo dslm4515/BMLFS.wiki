@@ -30,3 +30,48 @@ rm -v /var/lib/dbus/machine-id
 dbus-uuidgen --ensure=/etc/machine-id
 dbus-uuidgen --ensure
 ```
+
+### Remote Desktop with Wayland (Wlroots)
+
+Install `wayvnc` for the host and `tigervnc-client` for the client.
+
+`wlvncc` can be used if host and client are on the same nework and no ecryption or authorization used.
+
+Create a self-signed X509 certificate on the host with `gnutls`. For IP address, enter public facing IP address of host:
+```
+certtool --generate-privkey --outfile ca-key.pem
+certtool --generate-self-signed --load-privkey ca-key.pem --outfile ca-cert.pem
+
+```
+This should produce a certificate (ca-cert.pem) and key (ca-key.pem). Store both to a directory like `/etc/wayvnc`
+
+Then create the config file for wayvnc. Address can be set to 0.0.0.0 for local access or use host's local IP address:
+```
+cat > wayvnc.config << "EOF"
+address=0.0.0.0
+enable_auth=true
+username=user
+password=password
+private_key_file=/etc/wayvnc/ca-key.pem
+certificate_file=/etc/wayvnc/ca-cert.pem
+EOF
+```
+
+Copy `ca-cert.pem` to client, like `/etc/wayvnc/ca-cert.pem` on the client.
+
+Configure tigervnc client:
+```
+Security
+ > Encryption
+   >> [ ] none
+   >> [x] TLS with anonymous certificates
+   >> [x] TLS with X509 certificates
+      >>> Path to CA X509 Certificate file
+          [ /etc/wayvnc/ca-cert.pem ]
+      >>> Path to CA X509 CRL File
+          [ /etc/wayvnc/ca-cert.pem ]
+ > Authentication
+   >> [ ] none
+   >> [x] Standard VNC
+   >> [x] User name & password
+```
