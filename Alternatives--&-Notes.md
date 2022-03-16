@@ -75,3 +75,20 @@ Security
    >> [x] Standard VNC
    >> [x] User name & password
 ```
+
+## Building and Setting up NetworkManager with IWD
+Configure NetworkManager source with:
+```
+--with-crypto=gnutls 
+--without-wext # if not using wpa_supplicant
+--with-iwd 
+```
+
+Then configure build with `/etc/NetworkManager/conf.d/nm.conf`
+```
+[device]
+wifi.backend=iwd
+wifi.iwd.autoconnect=yes
+iwd-config-path=/var/lib/iwd
+```
+[Source](https://iwd.wiki.kernel.org/networkmanager)
