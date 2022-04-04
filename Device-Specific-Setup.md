@@ -201,6 +201,12 @@ Then create a bootscript to mount those directories:
 ```
 for d in build X11 openssl
 do
-   mount /opt/$d.sqsh /opt/$d -o loop
+   mount /opt/$d.sqsh /opt/$d -t squashfs -o loop
 done
+```
+or add to `/etc/fstab`:
+```
+/opt/build.sqsh	  /opt/build	squashfs	ro,defaults	0 0
+/opt/openssl.sqsh /opt/openssl  squashfs        ro,defaults     0 0
+/opt/X11.sqsh     /opt/X11      squashfs        ro,defaults     0 0
 ```
