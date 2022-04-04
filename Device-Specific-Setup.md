@@ -210,3 +210,30 @@ or add to `/etc/fstab`:
 /opt/openssl.sqsh /opt/openssl  squashfs        ro,defaults     0 0
 /opt/X11.sqsh     /opt/X11      squashfs        ro,defaults     0 0
 ```
+
+### Squashfs + Unionfs
+Squashing a home directory but without losing the possibility to apply changes or writing new files.
+
+Create the `user1-ro.fs` squashed file system and the `user1-rw.fs` dir:
+```
+$ mksquashfs /home/user1 user1-ro.fs
+$ mkdir /home/user1-rw.fs
+```
+Mount the squashed ro.fs file system using the loopback device
+```
+$ mount -t squashfs user1-ro.fs /mnt/rofs -o loop
+```
+mount the unionfs file system, that makes /mnt/rofs and /home/user1-rw.fs apparently merged under /home/user1 location.
+```
+$ cd /home
+$ mount -t unionfs -o dirs=user1-rw.fs=rw:/mnt/rofs=ro unionfs user1
+```
+When its time to add the new created files to the stable and compressed squashed file system, add them to the existing one.
+```
+$ mksquashfs /home/user-1rw.fs /home/user-ro.fs
+```
+To mount at boot, add to `/etc/fstab`:
+```
+/home/user-1ro.fs  /mnt/rofs squashfs loop 0 0
+unionfs /home/user1 unionfs dirs=/home/user1-rw.fs=rw:/mnt/rofs=ro 0 0
+```
