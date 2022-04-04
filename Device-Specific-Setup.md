@@ -237,3 +237,4 @@ To mount at boot, add to `/etc/fstab`:
 /home/user-1ro.fs  /mnt/rofs squashfs loop 0 0
 unionfs /home/user1 unionfs dirs=/home/user1-rw.fs=rw:/mnt/rofs=ro 0 0
 ```
+[Source](https://tldp.org/HOWTO/SquashFS-HOWTO/creatingandusing.html)
