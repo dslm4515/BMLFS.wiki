@@ -184,4 +184,23 @@ Perhaps, create a squashFS filesystem for `/opt`. Currently, `/opt` has:
 <li>Qt5 libraries, headers, apps</li>
 <li>OpenSSL libraries for apps that will not build against LibreSSL</li>
 <li>Openjdk libraries, headers and apps.</li>
+<li>/opt/build - Packages used for building packages and not required at boot, like CMake or nasm. </li> 
 </ul>
+
+### Squashfs
+compress `/opt/build` `/opt/X11` and `/opt/openssl` directories and empty them:
+```
+for d in build X11 openssl
+do
+   sudo -S mksquashfs /opt/$d /opt/$d.sqsh
+   sudo -S rm -rf /opt/$d/*
+done
+```
+
+Then create a bootscript to mount those directories:
+```
+for d in build X11 openssl
+do
+   mount /opt/$d.sqsh /opt/$d -o loop
+done
+```
