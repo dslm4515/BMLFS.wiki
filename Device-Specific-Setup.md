@@ -5,8 +5,8 @@
 - [x] Wifi (GalliumOS kernel) with iwd (causes an error seen in the kernel log but does not affect system)
 - [x] Wifi (5.10.1 Kernel from [Hurrico's Fork](https://github.com/Hurricos/linux) ) ... same issue as above
 - [x] Wayland - Tested with Wayfire + wlroots
-- [ ] Bluetooth (GalliumOS kernel) ..pending
-- [ ] Bluetooth ( [Hurrico's Fork](https://github.com/Hurricos/linux) kernel) ..pending
+- [ ] Bluetooth (GalliumOS kernel) ..skipped
+- [x] Bluetooth ( [Hurrico's Fork](https://github.com/Hurricos/linux) kernel) ..pending
 - [ ] Patched mainstream 5.x kernel - pending
 - [ ] Audio on patched mainstream 5.x kernel - pending
 
@@ -38,6 +38,33 @@ Device Drivers -->
    I2C Hardware Bus support  --->
       <M> Synopsys DesignWare Platform      
 ```
+Bluetooth [Intel Bluetooth]
+Firmware: `intel/ibt-hw-37.8.10-fw-1.10.3.11.e.bseq`
+```
+Networking Support -->
+ <M/*>  Bluetooth subsystem support  --->
+   [*]  Bluetooth Classic (BR/EDR) features 
+   <M>     RFCOMM protocol support 
+   <M>     BNEP protocol support
+   <M>     CMTP protocol support
+   <M>     HIDP protocol support 
+        Bluetooth device drivers  --->
+           <M> HCI USB driver 
+           [*]   Broadcom protocol support
+           [*]   MediaTek protocol support 
+           [*]   Realtek protocol support 
+           <M> HCI VHCI (Virtual HCI device) driver
+HID support  ---> 
+  [*]   Battery level reporting for HID devices 
+  [*]   /dev/hidraw raw HID device support  
+  <M>   User-space I/O driver support for HID subsystem
+  <M>   Generic HID driver
+       Special HID drivers  --->
+          <M> Logitech devices 
+          <M>   Logitech receivers full support 
+          -M-   Logitech HID++ devices support 
+```
+
 ### Kernel Source:
 For 5.10.1, use [Hurrico's Fork](https://github.com/Hurricos/linux) with `v5.10.1-galliumos` branch
 
