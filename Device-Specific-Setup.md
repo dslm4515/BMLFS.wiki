@@ -215,6 +215,11 @@ Perhaps, create a squashFS filesystem for `/opt`. Currently, `/opt` has:
 </ul>
 
 ### Squashfs
+Squashfs does not decompress entirely in RAM:
+> Mounting a squashfs file system doesn’t involve decompressing it into memory; decompression is done on the fly, as necessary. There is a small internal cache to avoid repeatedly decompressing the same data, but that’s all.
+
+[source](https://unix.stackexchange.com/questions/653624/does-mounting-squashfs-put-the-whole-filesystem-in-ram)
+
 compress `/opt/build` `/opt/X11` and `/opt/openssl` directories and empty them:
 ```
 for d in build X11 openssl
