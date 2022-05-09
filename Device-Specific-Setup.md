@@ -7,8 +7,8 @@
 - [x] Wayland - Tested with Wayfire + wlroots
 - [ ] Bluetooth (GalliumOS kernel) ..skipped
 - [x] Bluetooth ( [Hurrico's Fork](https://github.com/Hurricos/linux) kernel) ..pending
-- [ ] Patched mainstream 5.x kernel - pending
-- [ ] Audio on patched mainstream 5.x kernel - pending
+- [ ] Patched mainstream 5.x kernel - skipped: no patching needed (tested with 5.17.4)
+- [ ] Audio on patched mainstream 5.x kernel - skipped: no patching needed. Tested on 5.17.4
 
 ## Kernel 
 Boot Parameters: `tpm_tis.interrupts=0 acpi_osi=Linux`
