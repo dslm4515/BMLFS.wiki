@@ -92,3 +92,8 @@ wifi.iwd.autoconnect=yes
 iwd-config-path=/var/lib/iwd
 ```
 [Source](https://iwd.wiki.kernel.org/networkmanager)
+
+## Desktop Notifications under Wayland
+
+For Wayfire, install mako (`mako-notifications`, not the `Mako` python module).
+Test it by using firefox to visit https://www.bennish.net/web-notifications.html 
