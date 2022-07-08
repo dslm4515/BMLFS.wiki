@@ -2,7 +2,7 @@
 
 `elogind` setups `XDG_RUNTIME_DIR` which is needs to be set for `wayfire` or other wlroot-based compositors
 
-Create a seatd service that creates `/run/user` with permissions 770 and runs `seatd -g seat`. There should be a group called _seat_ with a GID of 28. Any users that will need a seat managed by seatd should be part of this group. Each user should have a `.bashrc` that creates a directory `/run/user/$(id -u)` with permissions 700 and sets `XDG_RUNTIME_DIR=/run/user/$(id -u)`
+Create a seatd service that creates `/run/user` with permissions 0770 and runs `seatd -g seat`. There should be a group called _seat_ with a GID of 28. Any users that will need a seat managed by seatd should be part of this group. Each user should have a `.bashrc` that creates a directory `/run/user/$(id -u)` with permissions 700 and sets `XDG_RUNTIME_DIR=/run/user/$(id -u)` [source](https://specifications.freedesktop.org/basedir-spec/basedir-spec-latest.html)
 
 An example to add to `.bashrc`:
 ```
