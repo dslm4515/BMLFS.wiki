@@ -257,6 +257,7 @@ $ sudo bash -c "echo 1 > /sys/block/zram0/reset"
 # Unload kernel module 
 $ sudo modprobe -r zram
 ```
+[source](https://dwarmstrong.org/zram-swap/sudo%20modprobe%20-r%20zram)
 
 ### Squashfs
 Squashfs does not decompress entirely in RAM:
