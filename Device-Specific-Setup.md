@@ -1,14 +1,13 @@
 # Samsung Chromebook 3 (CELES, Braswell)
 ## What works:
-- [x] Audio (Speaker+Headphone-Jack) -- GalliumOS Kernel
-- [x] Audio (Speaker+Headphone-Jack) -- 5.10.1 Kernel from [Hurrico's Fork](https://github.com/Hurricos/linux) 
-- [x] Wifi (GalliumOS kernel) with iwd (causes an error seen in the kernel log but does not affect system)
-- [x] Wifi (5.10.1 Kernel from [Hurrico's Fork](https://github.com/Hurricos/linux) ) ... same issue as above
+- [x] UEFI Boot from eMMC, mSD card, and USB (MrChromebox-4.16 04/09/2022)
+- [x] Audio (Speaker+Headphone-Jack) -- Mainstream kernel (5.18.x) has support
+- [x] Wifi (iwd) -- Mainstream kernel (5.18.x) has support
+- [x] Bluetooth -- Mainstream kernel (5.18.x) has support
+- [x] Tochpad & keyboard -- Mainstream kernel (5.18.x) has support
 - [x] Wayland - Tested with Wayfire + wlroots
-- [ ] Bluetooth (GalliumOS kernel) ..skipped
-- [x] Bluetooth ( [Hurrico's Fork](https://github.com/Hurricos/linux) kernel) ..pending
-- [ ] Patched mainstream 5.x kernel - skipped: no patching needed (tested with 5.17.4)
-- [ ] Audio on patched mainstream 5.x kernel - skipped: no patching needed. Tested on 5.17.4
+- [ ] Webcam - not tested yet.
+
 
 ## Kernel 
 Boot Parameters: `tpm_tis.interrupts=0 acpi_osi=Linux`
@@ -66,19 +65,13 @@ HID support  --->
 ```
 
 ### Kernel Source:
-For 5.10.1, use [Hurrico's Fork](https://github.com/Hurricos/linux) with `v5.10.1-galliumos` branch
+Mainstream kernel works. It's just a matter of selecting the correct drivers and features. No patches needed.
 
 To compile:
 ```
 cd linux
 # Clean
 make mrproper
-
-# Apply patches
-bash galliumos/bin/apply_patches
-
-# Copy base config
-cp galliumos/config .config
 
 # Apply this patch as to enable module signing with SHA512 & LibreSSL
 #diff --git a/scripts/sign-file.c b/scripts/sign-file.c
@@ -205,6 +198,8 @@ Requires firmware:
 ## Small eMMC
 The eMMC is ~ 16GB. Probably will use micro-SD card slot to expand storage.
 
+To avoid creating a swap partition on the eMMC, use ZRAM
+
 Perhaps, create a squashFS filesystem for `/opt`. Currently, `/opt` has:
 <ul>
 <li>X11/Xorg libraries, headers, and apps</li>
@@ -213,6 +208,55 @@ Perhaps, create a squashFS filesystem for `/opt`. Currently, `/opt` has:
 <li>Openjdk libraries, headers and apps.</li>
 <li>/opt/build - Packages used for building packages and not required at boot, like CMake or nasm. </li> 
 </ul>
+
+### ZRAM
+Make sure to enable zram as a kernel module (for flexibility).
+
+Disable zswap (similar name, different beast) to avoid it acting as a swap cache in front of zram:
+```
+sudo bash -c "echo 0 > /sys/module/zswap/parameters/enabled"
+```
+
+Disable any active swaps:
+```
+sudo swapoff --all
+# May need to comment/remove any swap entries in /etc/fstab
+``` 
+Setup the zram device:
+```
+# Load the kernel module
+$ sudo modprobe zram num_devices=1
+
+# Show supported compression algorithms
+$ cat /sys/block/zram0/comp_algorithm
+
+# Set compression algorithm (example: zstd)
+$ sudo bash -c "echo zstd > /sys/block/zram0/comp_algorithm"
+
+# Set disk size (example: 4G)
+$ sudo bash -c "echo 4G > /sys/block/zram0/disksize"
+
+# Activate zram0 device with the highest priority setting of 32767
+$ sudo mkswap --label zram0 /dev/zram0
+$ sudo swapon --priority 32767 /dev/zram0
+
+# Examine device using zramctl command (from package util-linux)
+$ sudo zramctl
+NAME       ALGORITHM DISKSIZE DATA COMPR TOTAL STREAMS MOUNTPOINT
+/dev/zram0 zstd            4G   4K   64B    4K       2 [SWAP]
+```
+
+How to stop ZRAM
+```
+# Deactivate zram0
+$ sudo swapoff /dev/zram0
+
+# Free all memory formerly allocated to device and reset disksize to zero
+$ sudo bash -c "echo 1 > /sys/block/zram0/reset"
+
+# Unload kernel module 
+$ sudo modprobe -r zram
+```
 
 ### Squashfs
 Squashfs does not decompress entirely in RAM:
