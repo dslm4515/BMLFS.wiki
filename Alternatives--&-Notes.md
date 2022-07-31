@@ -98,7 +98,7 @@ iwd-config-path=/var/lib/iwd
 For Wayfire, install mako (`mako-notifications`, not the `Mako` python module).
 Test it by using firefox to visit https://www.bennish.net/web-notifications.html 
 
-### Gamepads
+## Gamepads
 For the Xbox One Controller (model 1708), use [xpadneo](https://github.com/atar-axis/xpadneo):
 ```
 $ git clone https://github.com/atar-axis/xpadneo.git
