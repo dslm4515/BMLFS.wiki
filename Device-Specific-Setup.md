@@ -1,4 +1,5 @@
 # Samsung Chromebook 3 (CELES, Braswell)
+Uploaded [specs](https://linux-hardware.org/?probe=049d5b3dbc) at linux-hardware.org ... for the Celeron variant
 ## What works:
 - [x] UEFI Boot from eMMC, mSD card, and USB (MrChromebox-4.16 04/09/2022)
 - [x] Audio (Speaker+Headphone-Jack) -- Mainstream kernel (5.18.x) has support
