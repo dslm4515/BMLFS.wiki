@@ -77,6 +77,9 @@ Security
 ```
 
 ## Building and Setting up NetworkManager with IWD
+
+*iwd should be running before NetworkManager starts.
+
 Configure NetworkManager source with:
 ```
 --with-crypto=gnutls 
@@ -107,3 +110,12 @@ $ cd xpadneo
 $ cd hid-xpadneo && make modules && sudo make modules_install
 ```
 _Tested Xbox One Controller (model 1708) to work fine via bluetooth and tested with 'Don't Starve' game_
+
+## Display Managers
+So far I have tested [ly](https://github.com/fairyglade/ly) with Wayfire on a S6+S6-rc init system. `ly` is unresponsive if launched as a longrun boot service but works fine as a oneshot service (any errors, `ly` will exit, leaving the tty without a login).
+
+As a oneshot service, `ly` can be launched as:
+```
+# To launch on tty1:
+exec setsid agetty -J -nl /usr/bin/ly tty1 38400 linux 
+```
