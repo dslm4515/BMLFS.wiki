@@ -200,3 +200,16 @@ Per [Arch Linux](https://wiki.archlinux.org/title/Unified_kernel_image), concati
 $ cat cpu-ucode.img initramfs.img > /tmp/combined_initrd.img
 ```
 NOTE: This test pending
+
+## Turn off display after another 5 mins
+
+Some DE's, like Wayfire have this feature built in. Others, like labwc may not.
+For labwc, add these lines to `~/ .config/labwc/autostart`:
+```
+# Lock screen after 5mins, turn off display after another 5 mins (300,600)
+swayidle -w \
+	timeout 300 'swaylock -f -i /usr/share/wallpapers/red_abstract_wallpaper_by_norbert_ah_d1vv7qp.png' \
+	timeout 600 'wlopm --off \*' \
+	resume 'wlopm --on \*' &
+#	before-sleep 'swaylock -f -c 000000'  & # required systemd or elogind
+```
