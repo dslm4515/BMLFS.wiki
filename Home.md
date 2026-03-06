@@ -10,7 +10,7 @@ Pure Wayland System:
 * Volume Control/Mixer: [pulsemixer](https://github.com/GeorgeFilipkin/pulsemixer)
 * Photo Viewer: IMV
 * Brightness Control - [brightness_control](https://github.com/Hendrikto/backlight_control)
-* Web Browser: Chromium(Ozone-Wayland) OR WPEwebkit+COG
+* Web Browser: Chromium(Ozone-Wayland) OR WPEwebkit+COG OR FireFox
 * File Manager: [COSMIC Files](https://github.com/pop-os/cosmic-files)
 
 ~~For working GL(OpenGL, OpenGLESv1/2/3/4, and EGL) support and working VA-API, X11 libraries are still required for build time, but not necessarily for runtime. Installing X11 libraries also allows XWayland for packages unable to run on Wayland~~ _Turns out wrong VA-API driver was installed._
